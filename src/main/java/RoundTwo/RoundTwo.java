@@ -2,7 +2,6 @@ package RoundTwo;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashSet;
 
 public class RoundTwo {
     private ArrayList<Integer> testLijst;
@@ -20,7 +19,7 @@ public class RoundTwo {
 
 
 
-    public static boolean calculateMatrix(int[][] array, ArrayList<Integer>sortedArray){
+    public boolean calculateMatrix(int[][] array){
         boolean isRijCorrect = true;
         ArrayList<Integer> arrayMatrix = new ArrayList<>();
         for(int[] list : array){
@@ -29,20 +28,29 @@ public class RoundTwo {
             }
             // rijen gechecked
             Collections.sort(arrayMatrix);
-            if(arrayMatrix.equals(sortedArray)){
+            if(arrayMatrix.equals(this.testLijst)){
 //                isLijstCorrect = true;
                 arrayMatrix.clear();
             } else {
                 return isRijCorrect = false;
             };
-
-            // nu nog kolommen
-
         }
-        for(int item : sortedArray){
-            ArrayList kolommen = new ArrayList<Integer>;
-            for(int[] lijst : array){
-                array[item]
+        //ik moet alle arrays van array overlopen, en daar moet ik element X van halen.
+        // Dus de for int[] item moet nog in een andere loop staan zodat ik die voor elke n overloop.
+        //Hier lopen we over elk nde element van een array.
+        int n = array.length;
+        for(int k = 0; k < n; k++){
+            //voor elke n element moeten we nu de kolommen samenvoegen en controleren.
+            int currentKolElem = n-(n-k);
+            ArrayList<Integer> kolomList = new ArrayList<>();
+            for(int[] item : array){
+                kolomList.add(item[currentKolElem]);
+            }
+            Collections.sort(kolomList);
+            if(kolomList.equals(this.testLijst)){
+                kolomList.clear();
+            } else {
+                return false;
             }
         }
         return true;
@@ -61,8 +69,3 @@ public class RoundTwo {
 
 
 }
-
-//  1234
-//  2341
-//  3412
-//  4123
